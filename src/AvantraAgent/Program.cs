@@ -74,7 +74,7 @@ builder.Services.AddScoped<KnowledgeBaseService>();
 builder.Services.AddHttpClient("ingestion", c => c.Timeout = TimeSpan.FromSeconds(60))
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 
-// ---- Advisory tools, Planview live API, chat agent, MCP server
+// ---- Advisory tools, chat agent, MCP server
 builder.Services.AddScoped<AdvisoryTools>();
 builder.Services.AddSingleton<ChatSessionStore>();
 builder.Services.AddScoped<ChatService>();
@@ -83,7 +83,7 @@ mcpJson.Converters.Add(new JsonStringEnumConverter());
 builder.Services.AddMcpServer(o =>
     {
         o.ServerInfo = new() { Name = "avantra-agent", Version = "1.0.0", Title = "AvantraAgent" };
-        o.ServerInstructions = "AvantraAgent: technology advisory over multiple knowledge bases (Planview, and any others added). " +
+        o.ServerInstructions = "AvantraAgent: technology advisory over multiple knowledge bases (Planview, Salesforce and any others added). " +
                                "Use knowledge_list to see them, ask_advisor for plain-language questions, or the knowledge_*/advisory_* tools directly. " +
                                "Show sources. Never state prices or licence tiers the tools did not return.";
     })
