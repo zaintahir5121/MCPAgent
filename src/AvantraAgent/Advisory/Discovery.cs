@@ -72,8 +72,18 @@ public static partial class DiscoveryBuilder
         var alternatives = r.Options.Skip(1).Select(x => new DiscoveryAlternative(x.ProductNames, (int)Math.Round(x.WeightedCoverage * 100),
             x.Gaps.Select(g => Cap(g.CapabilityCode)).ToList())).ToList();
 
-        // Completeness of the facts a Planview consultant needs before a solution workshop.
-        var facts = new (string Name, bool Known)[]
+        // Completeness of the facts a consultant needs before a solution workshop (per vendor).
+        var serviceVendor = IsServiceVendor(pack);
+        var facts = serviceVendor ? new (string Name, bool Known)[]
+        {
+            ("service agents", o.ServiceAgents is not null),
+            ("supervisors", o.Supervisors is not null),
+            ("interaction volume", o.AnnualInteractions is not null),
+            ("channels", o.Channels.Count > 0),
+            ("current contact-centre / CRM tools", o.ExistingSystems.Count > 0),
+            ("organisation size", o.Employees is not null),
+            ("hosting / data residency", o.DeploymentPreference is not null || o.Regions.Count > 0),
+        } : new (string Name, bool Known)[]
         {
             ("organisation size", o.Employees is not null),
             ("project managers", o.ProjectManagers is not null),
@@ -87,7 +97,7 @@ public static partial class DiscoveryBuilder
         var completeness = (int)Math.Round(100.0 * facts.Count(f => f.Known) / facts.Length);
         var fit = recommendation?.FitPercent ?? 0;
         var mustRatio = musts.Count == 0 ? (top is null ? 0 : 1.0) : mustCovered / (double)musts.Count;
-        var users = new[] { o.ProjectManagers, o.PortfolioManagers, o.ResourceManagers, o.TeamMembers, o.Executives }.Where(n => n is not null).Sum(n => n!.Value);
+        var users = new[] { o.ProjectManagers, o.PortfolioManagers, o.ResourceManagers, o.TeamMembers, o.Executives, o.ServiceAgents, o.Supervisors }.Where(n => n is not null).Sum(n => n!.Value);
 
         var reasons = new List<string>();
         string status;
@@ -101,7 +111,7 @@ public static partial class DiscoveryBuilder
         if (missingFacts.Count > 0) reasons.Add("Still unknown: " + string.Join(", ", missingFacts.Take(4)) + ".");
 
         var licensing = r.Licensing.SelectMany(l => l.SizingInputs).Where(s => s.Count is not null)
-            .DistinctBy(s => s.Persona).Select(s => $"{s.Persona}: {s.Count}").ToList();
+            .DistinctBy(s => s.Persona).Select(s => $"{s.Persona}: {s.Count:N0}").ToList();
 
         return new DiscoveryState(kbCode, kbName, o, pains, requirements, recommendation, alternatives,
             new DiscoveryQualification(status, fit, completeness, users > 0 ? users : null, reasons),
@@ -115,6 +125,7 @@ public static partial class DiscoveryBuilder
         var o = r.Profile.Organization;
         var caps = r.Profile.Requirements.Select(q => q.CapabilityCode).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var list = new List<ServiceOpportunity>();
+        if (IsServiceVendor(pack)) return ServiceCloudServices(r, pack, top);
         if (top is not null)
             list.Add(new("Solution design workshop", $"Confirm scope and design for {string.Join(" + ", top.ProductNames)}."));
         if (top is { ProductNames.Count: > 1 })
@@ -143,6 +154,45 @@ public static partial class DiscoveryBuilder
         return list.DistinctBy(s => s.Title).ToList();
     }
 
+    /// <summary>Vendors whose discovery is about customer service / contact centres (e.g. Salesforce).</summary>
+    public static bool IsServiceVendor(VendorPack pack) => pack.Capabilities.Any(c => c.Code == "case-management");
+
+    /// <summary>Avantra services for a Salesforce contact-centre opportunity (rule-based; a consultant confirms).</summary>
+    internal static IReadOnlyList<ServiceOpportunity> ServiceCloudServices(AdvisoryResult r, VendorPack pack, SolutionOption? top)
+    {
+        var o = r.Profile.Organization;
+        var caps = r.Profile.Requirements.Select(q => q.CapabilityCode).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var list = new List<ServiceOpportunity>();
+        if (top is not null)
+            list.Add(new("Contact-centre solution design workshop", $"Confirm target operating model, case model and channels for {string.Join(" + ", top.ProductNames)}."));
+        if (o.AnnualInteractions is >= 1_000_000)
+            list.Add(new("Large data volume & archiving design", $"~{o.AnnualInteractions:N0} interactions a year: plan data model, indexing, archiving and storage so performance and storage cost stay under control."));
+        foreach (var sys in o.ExistingSystems)
+        {
+            if (sys is "Genesys" or "Avaya" or "Amazon Connect" or "Five9" or "NICE" or "Cisco" or "Twilio")
+                list.Add(new($"{sys} telephony / CTI integration", $"Connect {sys} to the agent console (screen pop, call logging), or plan the move to Service Cloud Voice."));
+            else if (sys is "Zendesk" or "Freshdesk" or "ServiceNow" or "Siebel" or "Dynamics 365")
+                list.Add(new($"Migration from {sys}", $"Move cases, contacts and knowledge articles from {sys}; plan cut-over for live queues."));
+            else if (sys is "SAP" or "Oracle")
+                list.Add(new($"{sys} integration", "Orders, billing and entitlements visible to agents in the case view."));
+            else if (sys is "Power BI" or "Tableau")
+                list.Add(new($"{sys} reporting", "Contact-centre KPIs (handle time, first-contact resolution, backlog) across systems."));
+        }
+        if (caps.Contains("ai-service-agents") || caps.Contains("agent-assist"))
+            list.Add(new("AI agent & deflection design", "Design AI self-service and agent-assist use cases, guardrails and success measures (deflection, handle time)."));
+        if (caps.Contains("knowledge-management"))
+            list.Add(new("Knowledge base migration & governance", "Clean up and migrate articles; set authoring and review workflow so AI answers stay accurate."));
+        if (caps.Contains("omni-channel-routing") || o.Channels.Count > 1)
+            list.Add(new("Omni-channel routing setup", $"Queues, skills and capacity across {(o.Channels.Count > 0 ? string.Join(", ", o.Channels) : "channels")}."));
+        if (caps.Contains("workforce-management"))
+            list.Add(new("Workforce engagement setup", "Forecasting, scheduling and quality management for agents and supervisors."));
+        if ((o.ServiceAgents ?? 0) >= 200)
+            list.Add(new("Phased rollout & change management", $"Wave-based rollout and training for ~{o.ServiceAgents} agents without disrupting live service."));
+        if (top is not null && top.Gaps.Count > 0)
+            list.Add(new("Gap assessment", "Decide how to handle: " + string.Join(", ", top.Gaps.Select(g => pack.Capabilities.FirstOrDefault(c => c.Code == g.CapabilityCode)?.Name ?? g.CapabilityCode)) + "."));
+        return list.DistinctBy(s => s.Title).ToList();
+    }
+
     /// <summary>Shareable discovery summary (Markdown) for email, CRM notes or the solution workshop.</summary>
     public static string ToMarkdown(DiscoveryState d)
     {
@@ -159,6 +209,8 @@ public static partial class DiscoveryBuilder
             void F(string k, object? v) { if (v is not null && v.ToString() != "") sb.AppendLine($"- {k}: {v}"); }
             F("Employees", o.Employees); F("Project managers", o.ProjectManagers); F("Portfolio managers", o.PortfolioManagers);
             F("Resource managers", o.ResourceManagers); F("Team members", o.TeamMembers); F("Business units", o.BusinessUnits);
+            F("Service agents", o.ServiceAgents); F("Supervisors", o.Supervisors);
+            F("Interactions per year", o.AnnualInteractions?.ToString("N0")); F("Channels", o.Channels.Count > 0 ? string.Join(", ", o.Channels) : null);
             F("Delivery approach", o.Methodology); F("Hosting", o.DeploymentPreference);
             F("Current tools", o.ExistingSystems.Count > 0 ? string.Join(", ", o.ExistingSystems) : null);
             sb.AppendLine();

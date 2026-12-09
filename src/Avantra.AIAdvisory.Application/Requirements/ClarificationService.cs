@@ -41,6 +41,10 @@ public sealed class ClarificationService
         "existingSystems" => o.ExistingSystems.Count > 0,
         "industry" => o.Industry is not null,
         "regions" => o.Regions.Count > 0,
+        "serviceAgents" => o.ServiceAgents is not null,
+        "supervisors" => o.Supervisors is not null,
+        "annualInteractions" => o.AnnualInteractions is not null,
+        "channels" => o.Channels.Count > 0,
         _ => true,
     };
 }

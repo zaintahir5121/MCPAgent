@@ -49,7 +49,7 @@ public static class AnswerFormatter
             sb.AppendLine().AppendLine("**Licensing**");
             sb.AppendLine($"Pricing, editions and licence types are not public — confirm with {pack.Vendor.Name} or an authorised partner. Quote inputs:");
             var inputs = r.Licensing.SelectMany(l => l.SizingInputs).Where(s => s.Count is not null).DistinctBy(s => s.Persona).ToList();
-            sb.AppendLine(inputs.Count == 0 ? "- (none stated yet)" : string.Join("\n", inputs.Select(s => $"- {s.Persona}: {s.Count}")));
+            sb.AppendLine(inputs.Count == 0 ? "- (none stated yet)" : string.Join("\n", inputs.Select(s => $"- {s.Persona}: {s.Count:N0}")));
         }
 
         AppendQuestions(sb, r.Clarifications, 3);

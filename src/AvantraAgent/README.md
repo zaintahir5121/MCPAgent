@@ -88,6 +88,24 @@ Qualification states: *Discovery started* → *Needs more discovery* (under 50% 
 *Weak fit — specialist review* → *Qualified for solution workshop* (all must-haves covered, enough facts known).
 Needs described as pain ("resources are constantly over-allocated") count as must-haves.
 
+### Salesforce (Service Cloud contact centre)
+
+Pick **Salesforce** in the knowledge-base selector. Discovery then sizes a contact centre instead of a PMO:
+
+- Profile: service agents, supervisors, **interactions per year** ("5 million calls a year", "400k cases a month",
+  "5 million volumes" — no unit means per year), channels (phone, email, chat, messaging, social, self-service) and
+  current contact-centre tools (Genesys, Avaya, Amazon Connect, Five9, NICE, Zendesk, ServiceNow, Dynamics 365…).
+- Catalogue (`knowledge/vendors/salesforce/pack.json`, demonstration data, no prices): Service Cloud is the
+  *foundation product* included in every option; add-ons are Service Cloud Voice, Digital Engagement, Agentforce for
+  Service, Experience Cloud, Workforce Engagement, Data 360, Archive, Shield, Field Service, MuleSoft and more.
+- Avantra rules: phone-heavy → Voice in the console; AI deflection → Agentforce; 1M+ interactions a year → archiving;
+  200+ agents → workforce engagement. Services: large-data-volume design, telephony/CTI integration, migration from
+  Zendesk/ServiceNow/Siebel, AI deflection design, knowledge migration, omni-channel routing, phased rollout.
+- Packs can set `vendor.foundationProduct` and `vendor.maxProductsPerOption` (Salesforce: Service Cloud, 6).
+
+Try: *"We run a contact centre with 450 agents and 35 supervisors handling about 5 million calls a year on Genesys,
+plus email and WhatsApp. Agents struggle with long handle times and there is no single view of the customer."*
+
 API: `POST /api/chat` with `"discovery": true` returns `discovery` with every reply; `GET /api/discovery/{chatId}`;
 `GET /api/discovery/{chatId}/summary`. MCP: `discovery_chat`, `discovery_summary`.
 

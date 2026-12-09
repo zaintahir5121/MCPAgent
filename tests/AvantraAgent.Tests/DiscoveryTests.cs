@@ -48,6 +48,36 @@ public class DiscoveryTests(AgentFactory factory) : IClassFixture<AgentFactory>
     }
 
     [Fact]
+    public async Task Salesforce_contact_centre_discovery_sizes_agents_volume_and_recommends_service_cloud()
+    {
+        var c = await factory.ReadyClientAsync();
+        var res = await c.PostAsJsonAsync("/api/chat", new
+        {
+            message = "We run a contact centre with 450 agents and 35 supervisors handling about 5 million calls a year on Genesys, plus email and WhatsApp. "
+                    + "Agents struggle with long handle times and there is no single view of the customer. We want AI agents to deflect simple requests and we need archiving for the volume.",
+            knowledgeBase = "salesforce", discovery = true,
+        });
+        res.EnsureSuccessStatusCode();
+        var body = (await res.Content.ReadFromJsonAsync<JsonObject>())!;
+        var d = body["discovery"]!;
+        var o = d["organization"]!;
+        Assert.Equal(450, o["serviceAgents"]!.GetValue<int>());
+        Assert.Equal(35, o["supervisors"]!.GetValue<int>());
+        Assert.Equal(5_000_000L, o["annualInteractions"]!.GetValue<long>());
+        Assert.Contains("Messaging", o["channels"]!.AsArray().Select(x => x!.GetValue<string>()));
+
+        var products = d["recommendation"]!["products"]!.AsArray().Select(p => p!.GetValue<string>()).ToList();
+        Assert.Equal("Salesforce Service Cloud", products[0]); // foundation product is always part of the option
+        Assert.Contains("Service Cloud Voice", products);
+        Assert.Contains("Agentforce for Service", products);
+        var services = d["servicesOpportunities"]!.AsArray().Select(s => s!["title"]!.GetValue<string>()).ToList();
+        Assert.Contains("Large data volume & archiving design", services);
+        Assert.Contains("Genesys telephony / CTI integration", services);
+        Assert.Contains(d["licensingInputs"]!.AsArray(), l => l!.GetValue<string>().Contains("5,000,000"));
+        Assert.DoesNotContain("$", body["answer"]!.GetValue<string>());
+    }
+
+    [Fact]
     public async Task Mcp_offers_discovery_and_no_vendor_api_tool()
     {
         var http = await factory.ReadyClientAsync();

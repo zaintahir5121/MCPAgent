@@ -84,7 +84,7 @@
     <div class="log" id="log">
       <div class="msg bot"><div class="bubble">
         <h3>Let's discover what this customer needs.</h3>
-        <p>Tell me about the customer: size, teams, goals, current tools and what is not working today. I build the discovery on the right as we talk — requirements, a Planview recommendation with sources, qualification, Avantra services opportunities and the next questions to ask. Ask a question (ending with ?) any time to search the knowledge base.</p>
+        <p>Tell me about the customer: size, teams, goals, current tools and what is not working today. I build the discovery on the right as we talk — requirements, a product recommendation (Planview, Salesforce or any knowledge base with a catalogue) with sources, qualification, Avantra services opportunities and the next questions to ask. Ask a question (ending with ?) any time to search the knowledge base.</p>
         <div class="chips" id="chips">
           <button>We're a 2,000-person company with 150 project managers and 40 portfolio managers. We have no visibility across our projects, resources are constantly over-allocated and budgets overrun.</button>
           <button>We plan everything in Excel and Microsoft Project, approvals are slow and we have too many projects to prioritise.</button>
@@ -178,9 +178,12 @@ function renderCanvas() {
       ${list(q.reasons, '')}
     </div>
     <div class="card"><h2>Customer profile</h2><div class="facts">
-      ${fact('Employees', o.employees)}${fact('Project managers', o.projectManagers)}${fact('Portfolio managers', o.portfolioManagers)}
-      ${fact('Resource managers', o.resourceManagers)}${fact('Team members', o.teamMembers)}${fact('Business units', o.businessUnits)}
-      ${fact('Delivery approach', o.methodology)}${fact('Hosting', o.deploymentPreference)}${fact('Current tools', (o.existingSystems || []).join(', '))}
+      ${d.knowledgeBase === 'salesforce'
+        ? fact('Service agents', o.serviceAgents) + fact('Supervisors', o.supervisors) + fact('Interactions / year', o.annualInteractions ? Number(o.annualInteractions).toLocaleString() : null)
+          + fact('Channels', (o.channels || []).join(', ')) + fact('Employees', o.employees)
+        : fact('Employees', o.employees) + fact('Project managers', o.projectManagers) + fact('Portfolio managers', o.portfolioManagers)
+          + fact('Resource managers', o.resourceManagers) + fact('Team members', o.teamMembers) + fact('Business units', o.businessUnits) + fact('Delivery approach', o.methodology)}
+      ${fact('Hosting', o.deploymentPreference)}${fact('Current tools', (o.existingSystems || []).join(', '))}
     </div></div>
     <div class="grid2">
       <div class="card"><h2>Pain points</h2>${list(d.painPoints, 'None captured yet — ask what is not working today.')}</div>

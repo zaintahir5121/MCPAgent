@@ -19,6 +19,9 @@ public sealed class LicensingEvaluator
         ["teamMembers"] = o => o.TeamMembers,
         ["executives"] = o => o.Executives,
         ["businessUnits"] = o => o.BusinessUnits,
+        ["serviceAgents"] = o => o.ServiceAgents,
+        ["supervisors"] = o => o.Supervisors,
+        ["annualInteractions"] = o => o.AnnualInteractions is { } v ? (int)Math.Min(v, int.MaxValue) : null,
     };
 
     public IReadOnlyList<LicensingAssessment> Evaluate(IEnumerable<string> productCodes, RequirementProfile profile, VendorPack pack, CitationRegistry registry)
@@ -61,6 +64,9 @@ public sealed class LicensingEvaluator
         "teamMembers" => "Team members / contributors",
         "executives" => "Executives / stakeholders",
         "businessUnits" => "Business units",
+        "serviceAgents" => "Service / contact-centre agents",
+        "supervisors" => "Supervisors / team leads",
+        "annualInteractions" => "Customer interactions per year (drives storage, AI and messaging consumption)",
         _ => driver,
     };
 }

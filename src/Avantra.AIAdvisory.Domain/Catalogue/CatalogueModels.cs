@@ -62,7 +62,11 @@ public sealed record Vendor(
     string Description,
     string PackVersion,
     string DataDisclaimer,
-    bool IsDemonstrationData = false);
+    bool IsDemonstrationData = false,
+    /// <summary>Overrides the default maximum number of products per recommended option (e.g. platform + add-ons).</summary>
+    int? MaxProductsPerOption = null,
+    /// <summary>Base product every option includes because the other products are add-ons to it (e.g. Salesforce Service Cloud).</summary>
+    string? FoundationProduct = null);
 
 public sealed record Capability(
     string Code,
@@ -132,7 +136,9 @@ public sealed record FitCondition(
     int? MinEmployees = null,
     int? MaxEmployees = null,
     string? CapabilityPresent = null,
-    string? DeploymentPreference = null);
+    string? DeploymentPreference = null,
+    int? MinServiceAgents = null,
+    long? MinAnnualInteractions = null);
 
 /// <summary>A data-driven clarification rule: if a profile field is missing, ask this.</summary>
 public sealed record ClarificationRule(

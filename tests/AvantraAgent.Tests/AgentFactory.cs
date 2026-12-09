@@ -34,14 +34,18 @@ public class AgentFactory : WebApplicationFactory<Program>
         }
     }
 
-    /// <summary>Client once the startup sync of the Planview knowledge base has finished.</summary>
+    /// <summary>Client once the startup sync of the seeded knowledge bases (Planview, Salesforce) has finished.</summary>
     public async Task<HttpClient> ReadyClientAsync()
     {
         var c = CreateClient();
         await WaitAsync(async () =>
         {
-            var jobs = await c.GetFromJsonAsync<JsonArray>("/api/knowledge-bases/planview/jobs");
-            return jobs!.Count > 0 && jobs.All(j => j!["state"]!.GetValue<string>() is not ("Queued" or "Running"));
+            foreach (var kb in new[] { "planview", "salesforce" })
+            {
+                var jobs = await c.GetFromJsonAsync<JsonArray>($"/api/knowledge-bases/{kb}/jobs");
+                if (jobs!.Count == 0 || jobs.Any(j => j!["state"]!.GetValue<string>() is "Queued" or "Running")) return false;
+            }
+            return true;
         });
         return c;
     }
