@@ -25,6 +25,13 @@ public sealed record OrganizationProfile
     public int? TeamMembers { get; init; }
     public int? Executives { get; init; }
     public int? BusinessUnits { get; init; }
+    /// <summary>Contact-centre / service agents (e.g. Salesforce Service Cloud users).</summary>
+    public int? ServiceAgents { get; init; }
+    public int? Supervisors { get; init; }
+    /// <summary>Customer interactions (calls, cases, chats, emails) per year, normalised from what the customer said.</summary>
+    public long? AnnualInteractions { get; init; }
+    /// <summary>Service channels mentioned: phone, email, chat, messaging, social, web, self-service.</summary>
+    public IReadOnlyList<string> Channels { get; init; } = [];
     /// <summary>traditional | agile | hybrid</summary>
     public string? Methodology { get; init; }
     /// <summary>saas | on-premises | either</summary>

@@ -24,7 +24,8 @@ public sealed record IngestionRequest(
     IReadOnlyList<string>? ProductCodes = null,
     bool PublishImmediately = false,
     bool IsDemonstrationData = false,
-    DateOnly? RetrievedOn = null);
+    DateOnly? RetrievedOn = null,
+    bool Reprocess = false);
 
 public enum IngestionOutcome { Created, NewVersion, Unchanged, Quarantined }
 
@@ -35,11 +36,12 @@ public sealed record IngestionResult(Guid DocumentId, string ExternalId, int Ver
 /// Content-hash based idempotency and versioning: re-ingesting an unchanged document is a no-op; a changed
 /// document becomes a new version and the previous version is superseded and removed from the index.
 /// </summary>
-public sealed class IngestionService(
+public sealed partial class IngestionService(
     DocumentParserRegistry parsers,
     IKnowledgeStore store,
     IKnowledgeIndex index,
     ICatalogueRepository catalogue,
+    IKnowledgeBaseRegistry registry,
     IAuditLog audit,
     IUserContext user,
     IServiceProvider services,
@@ -47,15 +49,19 @@ public sealed class IngestionService(
 {
     public async Task<IngestionResult> IngestAsync(IngestionRequest request, CancellationToken ct)
     {
-        var pack = catalogue.GetPack(request.VendorCode) ?? throw new UnknownVendorException(request.VendorCode);
+        // A knowledge base needs no vendor pack; when one exists, chunks are also tagged with its products and capabilities.
+        var pack = catalogue.GetPack(request.VendorCode);
+        var kbCode = pack?.Vendor.Code ?? registry.Get(request.VendorCode)?.Code ?? throw new UnknownVendorException(request.VendorCode);
         using var buffer = new MemoryStream();
         await request.Content.CopyToAsync(buffer, ct);
         var bytes = buffer.ToArray();
-        var hash = Convert.ToHexString(SHA256.HashData(bytes));
+        // The hash covers the content AND the extraction pipeline version, so improving parsing/chunking re-processes
+        // documents on the next sync instead of keeping chunks produced by the old pipeline.
+        var hash = Convert.ToHexString(SHA256.HashData([.. bytes, .. System.Text.Encoding.UTF8.GetBytes("|pipeline:" + PipelineVersion)]));
         var externalId = request.ExternalId ?? Path.GetFileNameWithoutExtension(request.FileName).ToLowerInvariant();
 
-        var existing = await store.FindByExternalIdAsync(pack.Vendor.Code, externalId, ct);
-        if (existing is not null && existing.ContentHash == hash)
+        var existing = await store.FindByExternalIdAsync(kbCode, externalId, ct);
+        if (existing is not null && existing.ContentHash == hash && !request.Reprocess)
             return new IngestionResult(existing.Id, externalId, existing.Version, IngestionOutcome.Unchanged, existing.Status, existing.Chunks.Count, "Content unchanged.");
 
         var parsed = await parsers.Resolve(request.FileName, request.ContentType).ParseAsync(new MemoryStream(bytes), request.FileName, ct);
@@ -67,7 +73,7 @@ public sealed class IngestionService(
         var doc = new KnowledgeDocument
         {
             ExternalId = externalId,
-            VendorCode = pack.Vendor.Code,
+            VendorCode = kbCode,
             Title = request.Title ?? parsed.Title ?? request.FileName,
             SourceUrl = request.SourceUrl ?? (meta.GetValueOrDefault("source_url") is { Length: > 0 } u ? u : null),
             ContentType = request.ContentType ?? Path.GetExtension(request.FileName),
@@ -84,7 +90,7 @@ public sealed class IngestionService(
         var ordinal = 0;
         foreach (var (section, text) in Chunker.Chunk(parsed))
         {
-            var (products, caps) = KnowledgeClassifier.Classify(text, pack, docProducts);
+            var (products, caps) = pack is null ? (docProducts.ToList(), new List<string>()) : KnowledgeClassifier.Classify(text, pack, docProducts);
             doc.Chunks.Add(new KnowledgeChunk { DocumentId = doc.Id, Ordinal = ordinal++, Section = section, Content = text, ProductCodes = products, CapabilityCodes = caps });
         }
 
@@ -125,6 +131,9 @@ public sealed class IngestionService(
         logger.LogInformation("Ingested {Vendor}/{ExternalId} v{Version}: {Outcome} ({Chunks} chunks)", doc.VendorCode, externalId, doc.Version, outcome, doc.Chunks.Count);
         return new IngestionResult(doc.Id, externalId, doc.Version, outcome, doc.Status, doc.Chunks.Count, doc.StatusReason);
     }
+
+    /// <summary>Bump when parsing, cleaning or chunking changes so existing documents are re-processed.</summary>
+    public const string PipelineVersion = "2";
 
     /// <summary>Curator approval: publish a pending/quarantined document (and supersede older versions).</summary>
     public async Task<KnowledgeDocument?> PublishAsync(Guid documentId, CancellationToken ct)

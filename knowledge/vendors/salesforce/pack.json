@@ -1,0 +1,1685 @@
+{
+  "vendor": {
+    "code": "salesforce",
+    "name": "Salesforce",
+    "description": "Salesforce customer service and contact-centre solutions (Service Cloud first), plus related Salesforce products.",
+    "packVersion": "0.1.0-demo",
+    "dataDisclaimer": "DEMONSTRATION DATA: the Salesforce catalogue in this demo is an Avantra summary of publicly available Salesforce positioning, pending verification by the Avantra Salesforce practice. It contains no pricing. Editions, packaging and licensing must be confirmed with Salesforce or an authorised partner before customer use.",
+    "isDemonstrationData": true,
+    "maxProductsPerOption": 6,
+    "foundationProduct": "salesforce-service-cloud"
+  },
+  "capabilities": [
+    {
+      "code": "case-management",
+      "vendorCode": "salesforce",
+      "name": "Case management",
+      "category": "Service",
+      "description": "Capture, track, prioritise and resolve customer cases with SLAs and escalations.",
+      "synonyms": [
+        "case management",
+        "cases",
+        "ticketing",
+        "tickets",
+        "service requests",
+        "complaints",
+        "incident handling",
+        "backlog",
+        "case backlog",
+        "resolve cases"
+      ]
+    },
+    {
+      "code": "omni-channel-routing",
+      "vendorCode": "salesforce",
+      "name": "Omni-channel routing",
+      "category": "Service",
+      "description": "Route work from every channel to the right agent by skills, capacity and priority.",
+      "synonyms": [
+        "omni-channel",
+        "omnichannel",
+        "routing",
+        "route",
+        "queues",
+        "skills-based routing",
+        "skill based routing",
+        "work distribution",
+        "wrong agent"
+      ]
+    },
+    {
+      "code": "telephony-voice",
+      "vendorCode": "salesforce",
+      "name": "Contact-centre telephony & voice",
+      "category": "Channels",
+      "description": "Phone channel inside the agent console: IVR, CTI screen pop, call recording, real-time transcription.",
+      "synonyms": [
+        "telephony",
+        "voice",
+        "ivr",
+        "cti",
+        "phone",
+        "calls",
+        "call centre",
+        "call center",
+        "contact centre",
+        "contact center",
+        "call recording",
+        "transcription",
+        "inbound calls"
+      ]
+    },
+    {
+      "code": "digital-messaging",
+      "vendorCode": "salesforce",
+      "name": "Digital & messaging channels",
+      "category": "Channels",
+      "description": "Chat, WhatsApp, SMS, social and email handled in the same console as cases.",
+      "synonyms": [
+        "chat",
+        "live chat",
+        "whatsapp",
+        "sms",
+        "messaging",
+        "social media",
+        "email-to-case",
+        "email",
+        "messenger"
+      ]
+    },
+    {
+      "code": "knowledge-management",
+      "vendorCode": "salesforce",
+      "name": "Knowledge management",
+      "category": "Service",
+      "description": "Author, approve and publish knowledge articles for agents, portals and AI.",
+      "synonyms": [
+        "knowledge base",
+        "knowledge articles",
+        "knowledge management",
+        "articles",
+        "faq",
+        "faqs",
+        "answers inconsistent"
+      ]
+    },
+    {
+      "code": "self-service-portal",
+      "vendorCode": "salesforce",
+      "name": "Customer self-service portal",
+      "category": "Channels",
+      "description": "Branded help centre and portal where customers find answers, log and track cases.",
+      "synonyms": [
+        "self-service",
+        "self service",
+        "portal",
+        "help center",
+        "help centre",
+        "community",
+        "customer portal"
+      ]
+    },
+    {
+      "code": "ai-service-agents",
+      "vendorCode": "salesforce",
+      "name": "AI agents for customers",
+      "category": "AI",
+      "description": "Autonomous AI agents and bots that answer customers and complete tasks 24/7, with hand-off to people.",
+      "synonyms": [
+        "ai agent",
+        "ai agents",
+        "chatbot",
+        "bot",
+        "bots",
+        "virtual agent",
+        "deflection",
+        "deflect",
+        "24/7",
+        "agentforce",
+        "conversational ai",
+        "automate answers",
+        "reduce call volume",
+        "reduce volume"
+      ]
+    },
+    {
+      "code": "agent-assist",
+      "vendorCode": "salesforce",
+      "name": "Agent productivity & AI assist",
+      "category": "AI",
+      "description": "AI case summaries, reply recommendations, next best action and guided flows for agents.",
+      "synonyms": [
+        "agent assist",
+        "case summary",
+        "case summaries",
+        "summaries",
+        "reply recommendations",
+        "next best action",
+        "agent productivity",
+        "handle time",
+        "aht",
+        "after-call work",
+        "wrap-up",
+        "wrap up",
+        "copilot"
+      ]
+    },
+    {
+      "code": "workforce-management",
+      "vendorCode": "salesforce",
+      "name": "Workforce engagement",
+      "category": "Operations",
+      "description": "Forecast volumes, schedule agents, monitor adherence and manage quality and coaching.",
+      "synonyms": [
+        "workforce management",
+        "workforce engagement",
+        "wfm",
+        "forecasting",
+        "scheduling",
+        "shifts",
+        "quality management",
+        "coaching",
+        "adherence",
+        "staffing"
+      ]
+    },
+    {
+      "code": "service-analytics",
+      "vendorCode": "salesforce",
+      "name": "Contact-centre analytics",
+      "category": "Operations",
+      "description": "Dashboards and KPIs for supervisors and management: SLA, CSAT, FCR, backlog, handle time.",
+      "synonyms": [
+        "dashboards",
+        "reporting",
+        "reports",
+        "kpi",
+        "kpis",
+        "analytics",
+        "csat",
+        "first contact resolution",
+        "fcr",
+        "sla",
+        "service levels",
+        "supervisor visibility",
+        "no visibility"
+      ]
+    },
+    {
+      "code": "workflow-automation",
+      "vendorCode": "salesforce",
+      "name": "Service process automation",
+      "category": "Service",
+      "description": "Automate approvals, entitlements, milestones and escalations without code.",
+      "synonyms": [
+        "automation",
+        "automate",
+        "workflow",
+        "approvals",
+        "escalation",
+        "escalations",
+        "entitlements",
+        "milestones",
+        "manual work",
+        "manual process"
+      ]
+    },
+    {
+      "code": "field-service",
+      "vendorCode": "salesforce",
+      "name": "Field service",
+      "category": "Field",
+      "description": "Schedule, dispatch and equip technicians for on-site work orders.",
+      "synonyms": [
+        "field service",
+        "technicians",
+        "dispatch",
+        "onsite",
+        "on-site",
+        "work orders",
+        "field engineers"
+      ]
+    },
+    {
+      "code": "customer-360-data",
+      "vendorCode": "salesforce",
+      "name": "Unified customer data (Customer 360)",
+      "category": "Data",
+      "description": "Unify customer data from many systems into one profile used by service, sales, marketing and AI.",
+      "synonyms": [
+        "single view of the customer",
+        "single customer view",
+        "customer 360",
+        "unified profile",
+        "unify data",
+        "customer data platform",
+        "cdp",
+        "fragmented data",
+        "siloed data",
+        "data silos",
+        "data cloud",
+        "data 360"
+      ]
+    },
+    {
+      "code": "integration",
+      "vendorCode": "salesforce",
+      "name": "Integration & APIs",
+      "category": "Data",
+      "description": "Connect Salesforce with ERP, billing, telephony and legacy systems through APIs.",
+      "synonyms": [
+        "integration",
+        "integrate",
+        "api",
+        "apis",
+        "erp",
+        "middleware",
+        "connect systems",
+        "billing system",
+        "legacy systems"
+      ]
+    },
+    {
+      "code": "large-data-archiving",
+      "vendorCode": "salesforce",
+      "name": "Large data volumes & archiving",
+      "category": "Data",
+      "description": "Keep millions of cases and interactions performant and affordable with archiving and retention.",
+      "synonyms": [
+        "archive",
+        "archiving",
+        "data retention",
+        "retention",
+        "large data volume",
+        "large data volumes",
+        "millions of records",
+        "storage",
+        "history"
+      ]
+    },
+    {
+      "code": "security-compliance",
+      "vendorCode": "salesforce",
+      "name": "Security, encryption & audit",
+      "category": "Trust",
+      "description": "Platform encryption, event monitoring and field history audit for regulated industries.",
+      "synonyms": [
+        "encryption",
+        "audit trail",
+        "audit",
+        "compliance",
+        "event monitoring",
+        "gdpr",
+        "pdpa",
+        "regulated",
+        "data masking",
+        "pci"
+      ]
+    },
+    {
+      "code": "sales-pipeline",
+      "vendorCode": "salesforce",
+      "name": "Sales pipeline management",
+      "category": "Sales",
+      "description": "Leads, opportunities, forecasts and quotes for sales teams.",
+      "synonyms": [
+        "sales pipeline",
+        "pipeline",
+        "opportunities",
+        "leads",
+        "sales forecast",
+        "quotes",
+        "cpq",
+        "sales team"
+      ]
+    },
+    {
+      "code": "marketing-automation",
+      "vendorCode": "salesforce",
+      "name": "Marketing automation",
+      "category": "Marketing",
+      "description": "Campaigns, customer journeys and personalised messaging.",
+      "synonyms": [
+        "marketing",
+        "campaigns",
+        "journeys",
+        "email marketing",
+        "personalisation",
+        "personalization"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "code": "salesforce-service-cloud",
+      "vendorCode": "salesforce",
+      "name": "Salesforce Service Cloud",
+      "aliases": [
+        "Service Cloud",
+        "Salesforce Service"
+      ],
+      "summary": "Customer service and contact-centre platform: cases, omni-channel routing, knowledge, automation and the agent console.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "case-management",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-service-cloud-overview",
+              "title": "Salesforce Service Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "omni-channel-routing",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-service-cloud-overview",
+              "title": "Salesforce Service Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "knowledge-management",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-service-cloud-overview",
+              "title": "Salesforce Service Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "workflow-automation",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-service-cloud-overview",
+              "title": "Salesforce Service Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "service-analytics",
+          "coverage": "Supported",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-service-cloud-overview",
+              "title": "Salesforce Service Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "digital-messaging",
+          "coverage": "Supported",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-service-cloud-overview",
+              "title": "Salesforce Service Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "agent-assist",
+          "coverage": "Supported",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-service-cloud-overview",
+              "title": "Salesforce Service Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "integration",
+          "coverage": "Supported",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-service-cloud-overview",
+              "title": "Salesforce Service Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-service-cloud-overview",
+          "title": "Salesforce Service Cloud - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/service/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Choose the edition per agent group (features such as omni-channel and knowledge differ by edition) - confirm with Salesforce.",
+        "Design the case data model and record types up front; at millions of cases a year plan indexing and archiving from day one."
+      ]
+    },
+    {
+      "code": "salesforce-service-cloud-voice",
+      "vendorCode": "salesforce",
+      "name": "Service Cloud Voice",
+      "aliases": [
+        "Salesforce Voice",
+        "Service Cloud Voice"
+      ],
+      "summary": "Brings phone calls into the Service Cloud console with telephony, transcription and call data alongside the case.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "telephony-voice",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-service-cloud-voice-overview",
+              "title": "Service Cloud Voice - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "agent-assist",
+          "coverage": "Supported",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-service-cloud-voice-overview",
+              "title": "Service Cloud Voice - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "service-analytics",
+          "coverage": "Supported",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-service-cloud-voice-overview",
+              "title": "Service Cloud Voice - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-service-cloud-voice-overview",
+          "title": "Service Cloud Voice - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/service/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Decide telephony model: Salesforce-bundled telephony or an existing contact-centre platform via partner telephony integration.",
+        "Size telephony by minutes/calls per year, not just agents."
+      ]
+    },
+    {
+      "code": "salesforce-digital-engagement",
+      "vendorCode": "salesforce",
+      "name": "Salesforce Digital Engagement (Messaging)",
+      "aliases": [
+        "Digital Engagement",
+        "Messaging for In-App and Web",
+        "Salesforce Messaging"
+      ],
+      "summary": "Chat, WhatsApp, SMS and other messaging channels routed into the same agent console.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "digital-messaging",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-digital-engagement-overview",
+              "title": "Salesforce Digital Engagement (Messaging) - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "omni-channel-routing",
+          "coverage": "Supported",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-digital-engagement-overview",
+              "title": "Salesforce Digital Engagement (Messaging) - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-digital-engagement-overview",
+          "title": "Salesforce Digital Engagement (Messaging) - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/service/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Confirm which messaging channels (e.g. WhatsApp) need separate provider accounts and approvals."
+      ]
+    },
+    {
+      "code": "salesforce-agentforce-service",
+      "vendorCode": "salesforce",
+      "name": "Agentforce for Service",
+      "aliases": [
+        "Agentforce",
+        "Einstein Bots",
+        "Einstein for Service"
+      ],
+      "summary": "AI agents that answer customers and assist human agents using CRM data and knowledge, with escalation to people.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "ai-service-agents",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-agentforce-service-overview",
+              "title": "Agentforce for Service - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/agentforce/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "agent-assist",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-agentforce-service-overview",
+              "title": "Agentforce for Service - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/agentforce/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-agentforce-service-overview",
+          "title": "Agentforce for Service - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/agentforce/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Start with 2-3 high-volume, low-risk intents and measure deflection and resolution before scaling.",
+        "Knowledge quality determines AI answer quality - clean up articles first."
+      ]
+    },
+    {
+      "code": "salesforce-experience-cloud",
+      "vendorCode": "salesforce",
+      "name": "Salesforce Experience Cloud",
+      "aliases": [
+        "Experience Cloud",
+        "Community Cloud",
+        "customer portal"
+      ],
+      "summary": "Branded self-service portals and help centres connected to cases and knowledge.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "self-service-portal",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-experience-cloud-overview",
+              "title": "Salesforce Experience Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "knowledge-management",
+          "coverage": "Supported",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-experience-cloud-overview",
+              "title": "Salesforce Experience Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-experience-cloud-overview",
+          "title": "Salesforce Experience Cloud - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Estimate portal members vs. monthly logins - the licence model differs."
+      ]
+    },
+    {
+      "code": "salesforce-field-service",
+      "vendorCode": "salesforce",
+      "name": "Salesforce Field Service",
+      "aliases": [
+        "Field Service",
+        "Field Service Lightning"
+      ],
+      "summary": "Scheduling, dispatch and mobile app for technicians doing on-site work.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "field-service",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-field-service-overview",
+              "title": "Salesforce Field Service - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-field-service-overview",
+          "title": "Salesforce Field Service - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Only needed if the contact centre books on-site visits."
+      ]
+    },
+    {
+      "code": "salesforce-workforce-engagement",
+      "vendorCode": "salesforce",
+      "name": "Salesforce Workforce Engagement",
+      "aliases": [
+        "Workforce Engagement",
+        "Workforce Engagement Management",
+        "WEM"
+      ],
+      "summary": "Forecasting, scheduling and quality management for contact-centre agents.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "workforce-management",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-workforce-engagement-overview",
+              "title": "Salesforce Workforce Engagement - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "service-analytics",
+          "coverage": "Supported",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-workforce-engagement-overview",
+              "title": "Salesforce Workforce Engagement - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/service/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-workforce-engagement-overview",
+          "title": "Salesforce Workforce Engagement - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/service/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Compare with an existing WFM tool before replacing it."
+      ]
+    },
+    {
+      "code": "salesforce-data-cloud",
+      "vendorCode": "salesforce",
+      "name": "Salesforce Data 360 (Data Cloud)",
+      "aliases": [
+        "Data Cloud",
+        "Data 360",
+        "Customer Data Platform"
+      ],
+      "summary": "Unifies customer data from many sources into one profile used by service, AI agents, sales and marketing.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "customer-360-data",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-data-cloud-overview",
+              "title": "Salesforce Data 360 (Data Cloud) - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/data/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "integration",
+          "coverage": "Supported",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-data-cloud-overview",
+              "title": "Salesforce Data 360 (Data Cloud) - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/data/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-data-cloud-overview",
+          "title": "Salesforce Data 360 (Data Cloud) - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/data/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Size by data sources, records and refresh frequency, not by users."
+      ]
+    },
+    {
+      "code": "salesforce-sales-cloud",
+      "vendorCode": "salesforce",
+      "name": "Salesforce Sales Cloud",
+      "aliases": [
+        "Sales Cloud"
+      ],
+      "summary": "Sales force automation: leads, opportunities, forecasting.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "sales-pipeline",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-sales-cloud-overview",
+              "title": "Salesforce Sales Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/sales/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-sales-cloud-overview",
+          "title": "Salesforce Sales Cloud - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/sales/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Only relevant if service teams also sell or upsell."
+      ]
+    },
+    {
+      "code": "salesforce-marketing-cloud",
+      "vendorCode": "salesforce",
+      "name": "Salesforce Marketing Cloud",
+      "aliases": [
+        "Marketing Cloud"
+      ],
+      "summary": "Campaigns, journeys and personalised messaging.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "marketing-automation",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-marketing-cloud-overview",
+              "title": "Salesforce Marketing Cloud - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/marketing/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-marketing-cloud-overview",
+          "title": "Salesforce Marketing Cloud - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/marketing/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Usually a separate marketing decision."
+      ]
+    },
+    {
+      "code": "mulesoft",
+      "vendorCode": "salesforce",
+      "name": "MuleSoft Anypoint Platform",
+      "aliases": [
+        "MuleSoft",
+        "Anypoint"
+      ],
+      "summary": "Integration platform for connecting Salesforce with ERP, billing and legacy systems through reusable APIs.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "integration",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "mulesoft-overview",
+              "title": "MuleSoft Anypoint Platform - product overview (Avantra summary)",
+              "url": "https://www.mulesoft.com/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "mulesoft-overview",
+          "title": "MuleSoft Anypoint Platform - product overview (Avantra summary)",
+          "url": "https://www.mulesoft.com/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Consider simpler native connectors if only 1-2 integrations are needed."
+      ]
+    },
+    {
+      "code": "salesforce-shield",
+      "vendorCode": "salesforce",
+      "name": "Salesforce Shield",
+      "aliases": [
+        "Shield",
+        "Platform Encryption",
+        "Event Monitoring"
+      ],
+      "summary": "Platform encryption, event monitoring and field audit trail for regulated industries.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "security-compliance",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-shield-overview",
+              "title": "Salesforce Shield - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        },
+        {
+          "capabilityCode": "large-data-archiving",
+          "coverage": "Supported",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-shield-overview",
+              "title": "Salesforce Shield - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-shield-overview",
+          "title": "Salesforce Shield - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Check encryption impact on search and reporting fields before switching on."
+      ]
+    },
+    {
+      "code": "salesforce-archive",
+      "vendorCode": "salesforce",
+      "name": "Salesforce Archive",
+      "aliases": [
+        "Archive",
+        "Salesforce Backup and Archive"
+      ],
+      "summary": "Archives old cases and records to keep the org fast and storage under control, with retention policies.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "large-data-archiving",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-archive-overview",
+              "title": "Salesforce Archive - product overview (Avantra summary)",
+              "url": "https://www.salesforce.com/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-archive-overview",
+          "title": "Salesforce Archive - product overview (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Define retention rules with compliance before go-live."
+      ]
+    },
+    {
+      "code": "salesforce-tableau",
+      "vendorCode": "salesforce",
+      "name": "Tableau / CRM Analytics",
+      "aliases": [
+        "Tableau",
+        "CRM Analytics",
+        "Tableau CRM",
+        "Einstein Analytics"
+      ],
+      "summary": "Advanced analytics and dashboards across Salesforce and other data.",
+      "solutions": [
+        "Customer Service & Contact Centre"
+      ],
+      "deploymentModels": [
+        "SaaS"
+      ],
+      "capabilities": [
+        {
+          "capabilityCode": "service-analytics",
+          "coverage": "Core",
+          "notes": null,
+          "evidence": [
+            {
+              "documentId": "salesforce-tableau-overview",
+              "title": "Tableau / CRM Analytics - product overview (Avantra summary)",
+              "url": "https://www.tableau.com/",
+              "section": "Capabilities",
+              "trust": "AvantraInternal",
+              "retrievedOn": null
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "documentId": "salesforce-tableau-overview",
+          "title": "Tableau / CRM Analytics - product overview (Avantra summary)",
+          "url": "https://www.tableau.com/",
+          "section": "Overview",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ],
+      "verification": "PendingCuratorVerification",
+      "verifiedOn": null,
+      "implementationConsiderations": [
+        "Standard Service Cloud reports may be enough for operational KPIs."
+      ]
+    }
+  ],
+  "licensingOptions": [
+    {
+      "code": "salesforce-service-cloud-subscription",
+      "productCode": "salesforce-service-cloud",
+      "name": "Salesforce Service Cloud subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Per user (agent) subscription by edition - confirm edition and price with Salesforce or a partner",
+      "sizingDrivers": [
+        "serviceAgents",
+        "supervisors"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-service-cloud-voice-subscription",
+      "productCode": "salesforce-service-cloud-voice",
+      "name": "Service Cloud Voice subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Add-on to Service Cloud; telephony usage depends on the telephony option - confirm with Salesforce",
+      "sizingDrivers": [
+        "serviceAgents",
+        "annualInteractions"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-digital-engagement-subscription",
+      "productCode": "salesforce-digital-engagement",
+      "name": "Salesforce Digital Engagement (Messaging) subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Add-on; messaging volume may be consumption-based - confirm with Salesforce",
+      "sizingDrivers": [
+        "serviceAgents",
+        "annualInteractions"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-agentforce-service-subscription",
+      "productCode": "salesforce-agentforce-service",
+      "name": "Agentforce for Service subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Consumption-based (usage of AI agents) and/or per-user add-ons - confirm current model with Salesforce",
+      "sizingDrivers": [
+        "annualInteractions",
+        "serviceAgents"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-experience-cloud-subscription",
+      "productCode": "salesforce-experience-cloud",
+      "name": "Salesforce Experience Cloud subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Licensed by external users or logins - confirm model with Salesforce",
+      "sizingDrivers": [
+        "annualInteractions"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-field-service-subscription",
+      "productCode": "salesforce-field-service",
+      "name": "Salesforce Field Service subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Per user (technician, dispatcher) - confirm with Salesforce",
+      "sizingDrivers": [
+        "teamMembers",
+        "supervisors"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-workforce-engagement-subscription",
+      "productCode": "salesforce-workforce-engagement",
+      "name": "Salesforce Workforce Engagement subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Per user add-on - confirm with Salesforce",
+      "sizingDrivers": [
+        "serviceAgents",
+        "supervisors"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-data-cloud-subscription",
+      "productCode": "salesforce-data-cloud",
+      "name": "Salesforce Data 360 (Data Cloud) subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Consumption-based (data processed and stored) - confirm with Salesforce",
+      "sizingDrivers": [
+        "annualInteractions"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-sales-cloud-subscription",
+      "productCode": "salesforce-sales-cloud",
+      "name": "Salesforce Sales Cloud subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Per user subscription by edition - confirm with Salesforce",
+      "sizingDrivers": [
+        "teamMembers"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-marketing-cloud-subscription",
+      "productCode": "salesforce-marketing-cloud",
+      "name": "Salesforce Marketing Cloud subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Contract based on contacts and messages - confirm with Salesforce",
+      "sizingDrivers": [
+        "employees"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "mulesoft-subscription",
+      "productCode": "mulesoft",
+      "name": "MuleSoft Anypoint Platform subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Capacity-based subscription - confirm with Salesforce",
+      "sizingDrivers": [
+        "employees"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-shield-subscription",
+      "productCode": "salesforce-shield",
+      "name": "Salesforce Shield subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Add-on to org - confirm model with Salesforce",
+      "sizingDrivers": [
+        "serviceAgents"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-archive-subscription",
+      "productCode": "salesforce-archive",
+      "name": "Salesforce Archive subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Add-on sized by data volume - confirm with Salesforce",
+      "sizingDrivers": [
+        "annualInteractions"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    },
+    {
+      "code": "salesforce-tableau-subscription",
+      "productCode": "salesforce-tableau",
+      "name": "Tableau / CRM Analytics subscription",
+      "description": "Salesforce publishes list prices for some editions on its website, but this knowledge base deliberately holds no prices. Editions, add-ons, consumption and discounts must be confirmed with Salesforce or an authorised partner.",
+      "disclosure": "NotPublic",
+      "licenseMetric": "Per user (creator/viewer) - confirm with Salesforce",
+      "sizingDrivers": [
+        "supervisors"
+      ],
+      "publicTerms": null,
+      "sources": [
+        {
+          "documentId": "salesforce-licensing-overview",
+          "title": "Salesforce licensing - what drives the quote (Avantra summary)",
+          "url": "https://www.salesforce.com/",
+          "section": "Licensing",
+          "trust": "AvantraInternal",
+          "retrievedOn": null
+        }
+      ]
+    }
+  ],
+  "fitRules": [
+    {
+      "code": "avr-voice-in-console",
+      "description": "Phone-heavy contact centre: Service Cloud with Service Cloud Voice",
+      "when": {
+        "capabilityPresent": "telephony-voice"
+      },
+      "productCodes": [
+        "salesforce-service-cloud",
+        "salesforce-service-cloud-voice"
+      ],
+      "scoreAdjustment": 0.06,
+      "rationale": "Avantra delivery experience: agents work fastest when calls and cases are in one console.",
+      "requiresBusinessConfirmation": true
+    },
+    {
+      "code": "avr-ai-deflection",
+      "description": "High-volume service with AI deflection goal: add Agentforce for Service",
+      "when": {
+        "capabilityPresent": "ai-service-agents"
+      },
+      "productCodes": [
+        "salesforce-service-cloud",
+        "salesforce-agentforce-service"
+      ],
+      "scoreAdjustment": 0.05,
+      "rationale": "Avantra heuristic: AI agents need the case, knowledge and customer data in Service Cloud.",
+      "requiresBusinessConfirmation": true
+    },
+    {
+      "code": "avr-ldv-archive",
+      "description": "1 million+ interactions a year: plan archiving from day one",
+      "when": {
+        "minAnnualInteractions": 1000000,
+        "capabilityPresent": "large-data-archiving"
+      },
+      "productCodes": [
+        "salesforce-archive"
+      ],
+      "scoreAdjustment": 0.03,
+      "rationale": "Avantra delivery experience: millions of cases a year drive storage cost and performance issues without an archive strategy.",
+      "requiresBusinessConfirmation": true
+    },
+    {
+      "code": "avr-wem-large-centre",
+      "description": "200+ agents: dedicated workforce engagement",
+      "when": {
+        "minServiceAgents": 200,
+        "capabilityPresent": "workforce-management"
+      },
+      "productCodes": [
+        "salesforce-workforce-engagement"
+      ],
+      "scoreAdjustment": 0.03,
+      "rationale": "Avantra heuristic: forecasting and scheduling pay back at larger centre sizes.",
+      "requiresBusinessConfirmation": true
+    }
+  ],
+  "clarificationRules": [
+    {
+      "code": "q-agents",
+      "field": "serviceAgents",
+      "question": "How many contact-centre / service agents will work cases (all shifts, including outsourced partners)?",
+      "whyItMatters": "Agents are the main licence population and drive console and routing design.",
+      "priority": 1
+    },
+    {
+      "code": "q-volume",
+      "field": "annualInteractions",
+      "question": "How many customer interactions do you handle per year, and how do they split across phone, email, chat and messaging?",
+      "whyItMatters": "Volume drives telephony, messaging and AI consumption, data storage and archiving design.",
+      "priority": 1
+    },
+    {
+      "code": "q-channels",
+      "field": "channels",
+      "question": "Which channels do customers use today and which do you want to add (phone, email, chat, WhatsApp/SMS, portal)?",
+      "whyItMatters": "Each channel maps to a different Service Cloud add-on and integration.",
+      "priority": 1
+    },
+    {
+      "code": "q-systems",
+      "field": "existingSystems",
+      "question": "Which telephony / contact-centre platform and CRM or ticketing tool do you use today (e.g. Genesys, Avaya, Amazon Connect, Zendesk, ServiceNow, Dynamics 365)?",
+      "whyItMatters": "Decides between Service Cloud Voice and partner telephony, and the migration scope.",
+      "priority": 2
+    },
+    {
+      "code": "q-supervisors",
+      "field": "supervisors",
+      "question": "How many supervisors / team leads manage the agents?",
+      "whyItMatters": "Supervisors need dashboards, routing control and workforce tools.",
+      "priority": 2
+    },
+    {
+      "code": "q-regions",
+      "field": "regions",
+      "question": "In which countries are customers and agents, and are there data residency rules (e.g. PDPA, GDPR)?",
+      "whyItMatters": "Affects org region (Hyperforce) and encryption needs.",
+      "priority": 3
+    },
+    {
+      "code": "q-employees",
+      "field": "employees",
+      "question": "Roughly how many employees does the organisation have, and will back-office teams also work cases?",
+      "whyItMatters": "Back-office case handlers may need lighter licences.",
+      "priority": 3
+    }
+  ]
+}
